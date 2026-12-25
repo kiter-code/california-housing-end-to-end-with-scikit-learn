@@ -256,8 +256,29 @@ def dummy_baseline_rmse(X, y):
     # 4. Вычисляем RMSE
     return rmse(y, predictions)
 
-# Step 13 - cross_val_rmse (not yet solved)
-# TODO: implement
+# Step 13 - cross_val_rmse
+from sklearn.model_selection import cross_val_score
+
+def cross_val_rmse(model, X, y, cv=3):
+
+    # 1. Выполняем кросс-валидацию
+    scores = cross_val_score(
+        model,
+        X,
+        y,
+        cv=cv,
+        scoring="neg_root_mean_squared_error"
+    )
+
+    # 2. Меняем знак ошибок на положительный
+    scores = -scores
+
+    # 3. Возвращаем результаты
+    return {
+        "scores": scores.tolist(),
+        "mean": float(scores.mean()),
+        "std": float(scores.std())
+    }
 
 # Step 14 - linear_model (not yet solved)
 # TODO: implement
