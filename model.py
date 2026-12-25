@@ -161,8 +161,26 @@ def numeric_pipeline():
     # 4. Возвращаем Pipeline
     return pipeline
 
-# Step 9 - categorical_pipeline (not yet solved)
-# TODO: implement
+# Step 9 - categorical_pipeline
+from sklearn.pipeline import make_pipeline
+from sklearn.impute import SimpleImputer
+from sklearn.preprocessing import OneHotEncoder
+
+def categorical_pipeline():
+
+    # 1. Создаём Pipeline
+    pipeline = make_pipeline(
+
+        # 2. Добавляем SimpleImputer
+        # Стратегия: наиболее часто встречающееся значение
+        SimpleImputer(strategy="most_frequent", missing_values=None),
+
+        # 3. Добавляем OneHotEncoder
+        # Неизвестные категории должны игнорироваться
+        OneHotEncoder(handle_unknown="ignore"))
+
+    # 4. Возвращаем Pipeline
+    return pipeline
 
 # Step 10 - build_preprocessing (not yet solved)
 # TODO: implement
