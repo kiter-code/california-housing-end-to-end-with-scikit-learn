@@ -34,8 +34,23 @@ def income_categories(df):
 
     return categories
 
-# Step 3 - stratified_split (not yet solved)
-# TODO: implement
+# Step 3 - stratified_split
+import sklearn
+
+def stratified_split(df, test_size=0.2, random_state=42):
+
+    # 1. Получаем категории дохода
+    strata = income_categories(df)
+
+    # 2. Разделяем датасет с сохранением пропорций
+    train_set, test_set = sklearn.model_selection.train_test_split(df,
+    test_size=test_size,
+    random_state=random_state,
+    stratify=strata
+    )
+
+    # 3. Возвращаем две выборки
+    return (train_set, test_set)
 
 # Step 4 - explore_correlations (not yet solved)
 # TODO: implement
