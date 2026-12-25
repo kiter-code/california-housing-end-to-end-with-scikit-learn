@@ -69,8 +69,29 @@ def explore_correlations(df):
 
     return correlations
 
-# Step 5 - add_ratio_features (not yet solved)
-# TODO: implement
+# Step 5 - add_ratio_features
+def add_ratio_features(df):
+
+    # 1. Создаём копию исходного DataFrame
+    df_copy = df.copy()
+
+    # 2. Количество комнат на одно домохозяйство
+    df_copy["rooms_per_house"] = (
+        df_copy["total_rooms"] / df_copy["households"]
+    )
+
+    # 3. Доля спален среди всех комнат
+    df_copy["bedrooms_ratio"] = (
+        df_copy["total_bedrooms"] / df_copy["total_rooms"]
+    )
+
+    # 4. Количество людей на одно домохозяйство
+    df_copy["people_per_house"] = (
+        df_copy["population"] / df_copy["households"]
+    )
+
+    # 5. Возвращаем новый DataFrame
+    return df_copy
 
 # Step 6 - split_features_labels (not yet solved)
 # TODO: implement
