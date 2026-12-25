@@ -239,8 +239,22 @@ from sklearn.metrics import root_mean_squared_error
 def rmse(y_true, y_pred):
     return float(root_mean_squared_error(y_true, y_pred))
 
-# Step 12 - dummy_baseline_rmse (not yet solved)
-# TODO: implement
+# Step 12 - dummy_baseline_rmse
+from sklearn.dummy import DummyRegressor
+
+def dummy_baseline_rmse(X, y):
+
+    # 1. Создаём простейшую модель
+    model = DummyRegressor(strategy="mean")
+
+    # 2. Обучаем модель на тренировочных данных
+    model.fit(X, y)
+
+    # 3. Делаем предсказания
+    predictions = model.predict(X)
+
+    # 4. Вычисляем RMSE
+    return rmse(y, predictions)
 
 # Step 13 - cross_val_rmse (not yet solved)
 # TODO: implement
