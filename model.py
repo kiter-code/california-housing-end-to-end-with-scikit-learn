@@ -234,23 +234,10 @@ def build_preprocessing(n_clusters=10, gamma=1.0, random_state=42):
     return preprocessing
 
 # Step 11 - rmse
+from sklearn.metrics import root_mean_squared_error
+
 def rmse(y_true, y_pred):
-
-    # 1. Преобразуем входные данные в массивы NumPy
-    y_true = np.asarray(y_true, dtype=float)
-    y_pred = np.asarray(y_pred, dtype=float)
-
-    # 2. Вычисляем разницу между реальными и предсказанными значениями
-    errors = y_true - y_pred
-
-    # 3. Возводим ошибки в квадрат и вычисляем среднее
-    mean_squared_error = np.mean(errors ** 2)
-
-    # 4. Извлекаем квадратный корень
-    result = np.sqrt(mean_squared_error)
-
-    # 5. Возвращаем обычный float
-    return float(result)
+    return float(root_mean_squared_error(y_true, y_pred))
 
 # Step 12 - dummy_baseline_rmse (not yet solved)
 # TODO: implement
