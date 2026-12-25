@@ -182,8 +182,56 @@ def categorical_pipeline():
     # 4. Возвращаем Pipeline
     return pipeline
 
-# Step 10 - build_preprocessing (not yet solved)
-# TODO: implement
+# Step 10 - build_preprocessing
+import numpy as np
+
+from sklearn.pipeline import make_pipeline
+from sklearn.impute import SimpleImputer
+from sklearn.preprocessing import StandardScaler, FunctionTransformer, OneHotEncoder
+from sklearn.compose import ColumnTransformer
+from sklearn.preprocessing import FunctionTransformer
+
+def build_preprocessing(n_clusters=10, gamma=1.0, random_state=42):
+
+    # 1. Pipeline для логарифмируемых признаков
+    log_pipeline = make_pipeline(
+        SimpleImputer(strategy="median"),
+        FunctionTransformer(np.log, feature_names_out="one-to-one"),
+        StandardScaler()
+    )
+
+    # 2. Определяем группы признаков
+    log_columns = [
+        "total_bedrooms",
+        "total_rooms",
+        "population",
+        "households",
+        "median_income"
+    ]
+
+    geo_columns = ["latitude", "longitude"]
+
+    cat_columns = ["ocean_proximity"]
+
+    # 3. Объединяем Pipeline в ColumnTransformer
+    preprocessing = ColumnTransformer(
+        transformers=[
+            ("log", log_pipeline, log_columns),
+
+            ("geo", ClusterSimilarity(
+                n_clusters=n_clusters,
+                gamma=gamma,
+                random_state=random_state
+            ), geo_columns),
+
+            ("cat", categorical_pipeline(), cat_columns)
+        ],
+
+        remainder=numeric_pipeline()
+    )
+
+    # 4. Возвращаем готовый preprocessing
+    return preprocessing
 
 # Step 11 - rmse (not yet solved)
 # TODO: implement
