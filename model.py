@@ -143,8 +143,23 @@ class ClusterSimilarity(BaseEstimator, TransformerMixin):
             for i in range(self.n_clusters)
         ]
 
-# Step 8 - numeric_pipeline (not yet solved)
-# TODO: implement
+# Step 8 - numeric_pipeline
+from sklearn.pipeline import make_pipeline
+from sklearn.impute import SimpleImputer
+from sklearn.preprocessing import StandardScaler
+
+def numeric_pipeline():
+
+    # 1. Создаём Pipeline с помощью make_pipeline
+    pipeline = make_pipeline(
+        # 2. Добавляем SimpleImputer с медианой
+        SimpleImputer(strategy="median"),
+        # 3. Добавляем StandardScaler
+        StandardScaler())
+    
+
+    # 4. Возвращаем Pipeline
+    return pipeline
 
 # Step 9 - categorical_pipeline (not yet solved)
 # TODO: implement
