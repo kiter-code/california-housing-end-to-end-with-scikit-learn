@@ -52,8 +52,22 @@ def stratified_split(df, test_size=0.2, random_state=42):
     # 3. Возвращаем две выборки
     return (train_set, test_set)
 
-# Step 4 - explore_correlations (not yet solved)
-# TODO: implement
+# Step 4 - explore_correlations
+def explore_correlations(df):
+
+    # 1. Вычисляем матрицу корреляций
+    corr_matrix = df.corr(numeric_only=True)
+
+    # 2. Получаем корреляции со стоимостью жилья
+    correlations = corr_matrix["median_house_value"]
+
+    # 3. Удаляем корреляцию стоимости с самой собой
+    correlations = corr_matrix["median_house_value"].drop("median_house_value")
+
+    # 4. Сортируем от большей корреляции к меньшей
+    correlations = corr_matrix["median_house_value"].drop("median_house_value").sort_values(ascending=False)
+
+    return correlations
 
 # Step 5 - add_ratio_features (not yet solved)
 # TODO: implement
